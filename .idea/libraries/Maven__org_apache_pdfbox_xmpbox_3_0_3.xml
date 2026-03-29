@@ -1,0 +1,13 @@
+<component name="libraryTable">
+  <library name="Maven: org.apache.pdfbox:xmpbox:3.0.3">
+    <CLASSES>
+      <root url="jar://D:/mavenku/org/apache/pdfbox/xmpbox/3.0.3/xmpbox-3.0.3.jar!/" />
+    </CLASSES>
+    <JAVADOC>
+      <root url="jar://D:/mavenku/org/apache/pdfbox/xmpbox/3.0.3/xmpbox-3.0.3-javadoc.jar!/" />
+    </JAVADOC>
+    <SOURCES>
+      <root url="jar://D:/mavenku/org/apache/pdfbox/xmpbox/3.0.3/xmpbox-3.0.3-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

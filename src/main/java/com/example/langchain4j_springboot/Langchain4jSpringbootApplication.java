@@ -1,0 +1,15 @@
+package com.example.langchain4j_springboot;
+
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+
+public class Langchain4jSpringbootApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(Langchain4jSpringbootApplication.class, args);
+    }
+
+}
