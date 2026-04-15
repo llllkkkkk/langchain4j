@@ -37,7 +37,7 @@ import java.util.List;
 public class CommonConfig {
     @Autowired
     private OpenAiChatModel model;
-//    注入向量模型
+    //    注入向量模型
     @Autowired
     private EmbeddingModel embeddingModel; // 阿里百炼 向量模型
     /**
@@ -66,6 +66,7 @@ public class CommonConfig {
      */
     @Bean
     public ChatMemoryProvider chatMemoryProvider() {
+
         ChatMemoryProvider chatMemoryProvider = new ChatMemoryProvider() {
             @Override
             public ChatMemory get(Object memoryId) {
@@ -84,9 +85,9 @@ public class CommonConfig {
     public EmbeddingStore store() { //EmbeddingStore 对象，这个对象 名称不能复用，所以用的store
 //        1.加载 文档  内存
 //        List<Document> documents = ClassPathDocumentLoader.loadDocuments("content");
-         /**
-          *     加个文档解析器  pdf 需要引入依赖
-          */
+        /**
+         *     加个文档解析器  pdf 需要引入依赖
+         */
         List<Document> documents = ClassPathDocumentLoader.loadDocuments("content",
                 new ApachePdfBoxDocumentParser());
 //      通过绝对路经
@@ -110,9 +111,10 @@ public class CommonConfig {
         ingestor.ingest(documents); // 数据加载到数据库中 存储数据  会分割
         return store;
     }
-//    TODO 构建向量数据库 检索对象
+
+    //    TODO 构建向量数据库 检索对象
 //    @Bean
-    public ContentRetriever contentRetriever(EmbeddingStore store){
+    public ContentRetriever contentRetriever(EmbeddingStore store) {
         return EmbeddingStoreContentRetriever.builder()
                 .embeddingStore(store) //  检索
                 .embeddingModel(embeddingModel) //向量模型
