@@ -72,7 +72,8 @@ public class CommonConfig {
             public ChatMemory get(Object memoryId) {
                 return MessageWindowChatMemory.builder() // 这里面 通过 ChatMemoryStore store; 实现会话持久化 默认储存在内存
                         .maxMessages(20)
-                        .chatMemoryStore(redisChatMemoryStore)// 会话记录 持久化
+//                        .chatMemoryStore(redisChatMemoryStore)// 会话记录 持久化
+                        .chatMemoryStore(new InMemoryChatMemoryStore())
                         .id(memoryId)
                         .build();
             }
