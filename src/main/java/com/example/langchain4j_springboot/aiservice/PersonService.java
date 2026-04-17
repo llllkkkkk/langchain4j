@@ -4,6 +4,7 @@ import com.example.langchain4j_springboot.pojo.Person;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.spring.AiService;
 import dev.langchain4j.service.spring.AiServiceWiringMode;
+import lombok.Data;
 
 /**
  * personService 类的描述信息
@@ -31,4 +32,18 @@ public interface PersonService {
     Integer toInteger(String text);
     @UserMessage("extract a person for {{it}}")
     Person toIntPerson(String text);
+    /**
+     *   enum 的使用
+     * */
+
+    enum ThinkList{
+        GOOD,LITTER,BARD
+    }
+
+    // 手机很流畅 界面很优美
+    @UserMessage("这个手机评价怎么样？{{it}}")
+    boolean isok(String review);
+    //这个app通用下来不错
+    @UserMessage("分析{{it}}的感受评价")
+    ThinkList isokApp(String review);
 }
