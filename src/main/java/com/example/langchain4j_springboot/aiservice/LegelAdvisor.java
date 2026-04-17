@@ -4,6 +4,7 @@ import com.example.langchain4j_springboot.prompt.Question;
 import dev.langchain4j.model.input.structured.StructuredPrompt;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
+import dev.langchain4j.service.V;
 import dev.langchain4j.service.spring.AiService;
 import dev.langchain4j.service.spring.AiServiceWiringMode;
 
@@ -21,6 +22,11 @@ import dev.langchain4j.service.spring.AiServiceWiringMode;
         chatMemoryProvider = "chatMemoryProvider"  // 获取隔离 会话记录 记忆提供对象
 )
 public interface LegelAdvisor {
-    @SystemMessage("你是一位专业的法律人士")
+    @SystemMessage("你是一位专业的法律人士，问题和法律无关请回答：抱歉，只支持法律方面的问题")
     String question(Question question);
+
+    @SystemMessage("你是一位专业的法律人士，问题和法律无关请回答：抱歉，只支持法律方面的问题")
+    @UserMessage("请回答关于法律的问题{{question}}")
+    String questionStr(@V("question") String question);
+
 }
