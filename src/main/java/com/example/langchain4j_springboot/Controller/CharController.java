@@ -1,5 +1,6 @@
 package com.example.langchain4j_springboot.Controller;
 
+import ai.djl.util.JsonUtils;
 import com.example.langchain4j_springboot.aiservice.ConsultantService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,6 +38,10 @@ public class CharController {
     public Flux<String> chat(String memoryId, String message) {
 //        流式调用
         Flux<String> result = consultantService.chat(memoryId, message);
+        StringBuilder sb = new StringBuilder();
+        //通过提示词 大模型输出的是 json格式然后专成string
+//        consultantService.chat(memoryId,message).doOnNext(sb::append).blockLast();
+//        JsonUtils.formJson(sb,message.class); // 通过hutool 的json 转成为对应的输出对象 格式。
         return result;
     }
 }

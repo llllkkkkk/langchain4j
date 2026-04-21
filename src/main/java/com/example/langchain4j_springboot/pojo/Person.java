@@ -1,5 +1,6 @@
 package com.example.langchain4j_springboot.pojo;
 
+import dev.langchain4j.model.output.structured.Description;
 import lombok.Data;
 
 /**
@@ -10,6 +11,8 @@ import lombok.Data;
  */
 @Data
 public class Person {
+    @Description("姓名") // 系统提示词
     private String name;
+    @Description("年龄")
     private int age;
 }
