@@ -38,7 +38,6 @@
     <orderEntry type="library" name="Maven: jakarta.annotation:jakarta.annotation-api:2.1.1" level="project" />
     <orderEntry type="library" name="Maven: org.yaml:snakeyaml:2.4" level="project" />
     <orderEntry type="library" name="Maven: org.springframework.boot:spring-boot-starter-json:3.5.5" level="project" />
-    <orderEntry type="library" name="Maven: com.fasterxml.jackson.core:jackson-databind:2.19.2" level="project" />
     <orderEntry type="library" name="Maven: com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.19.2" level="project" />
     <orderEntry type="library" name="Maven: com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.2" level="project" />
     <orderEntry type="library" name="Maven: com.fasterxml.jackson.module:jackson-module-parameter-names:2.19.2" level="project" />
@@ -217,6 +216,17 @@
     <orderEntry type="library" name="Maven: org.jspecify:jspecify:1.0.0" level="project" />
     <orderEntry type="library" name="Maven: org.apache.pdfbox:pdfbox:2.0.32" level="project" />
     <orderEntry type="library" name="Maven: org.apache.pdfbox:fontbox:2.0.32" level="project" />
+    <orderEntry type="library" name="Maven: dev.langchain4j:langchain4j-mcp:1.0.0-beta3" level="project" />
+    <orderEntry type="library" name="Maven: com.fasterxml.jackson.core:jackson-databind:2.19.2" level="project" />
+    <orderEntry type="library" name="Maven: com.squareup.okhttp3:okhttp:4.12.0" level="project" />
+    <orderEntry type="library" name="Maven: com.squareup.okio:okio:3.6.0" level="project" />
+    <orderEntry type="library" name="Maven: com.squareup.okio:okio-jvm:3.6.0" level="project" />
+    <orderEntry type="library" name="Maven: org.jetbrains.kotlin:kotlin-stdlib-common:1.9.25" level="project" />
+    <orderEntry type="library" name="Maven: org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.25" level="project" />
+    <orderEntry type="library" name="Maven: org.jetbrains.kotlin:kotlin-stdlib:1.9.25" level="project" />
+    <orderEntry type="library" name="Maven: org.jetbrains:annotations:13.0" level="project" />
+    <orderEntry type="library" name="Maven: org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.25" level="project" />
+    <orderEntry type="library" name="Maven: com.squareup.okhttp3:okhttp-sse:4.12.0" level="project" />
     <orderEntry type="library" name="Maven: dev.langchain4j:langchain4j-pinecone:0.28.0" level="project" />
     <orderEntry type="library" name="Maven: io.pinecone:pinecone-client:0.6.0" level="project" />
     <orderEntry type="library" name="Maven: io.grpc:grpc-protobuf:1.58.0" level="project" />
@@ -241,7 +251,6 @@
     <orderEntry type="library" name="Maven: io.netty:netty-codec-socks:4.1.124.Final" level="project" />
     <orderEntry type="library" scope="RUNTIME" name="Maven: io.perfmark:perfmark-api:0.26.0" level="project" />
     <orderEntry type="library" name="Maven: com.google.api.grpc:proto-google-common-protos:2.14.3" level="project" />
-    <orderEntry type="library" scope="RUNTIME" name="Maven: com.squareup.okhttp3:okhttp:4.10.0" level="project" />
     <orderEntry type="library" scope="RUNTIME" name="Maven: io.netty:netty-tcnative-boringssl-static:2.0.72.Final" level="project" />
     <orderEntry type="library" scope="RUNTIME" name="Maven: io.netty:netty-tcnative-classes:2.0.72.Final" level="project" />
     <orderEntry type="library" scope="RUNTIME" name="Maven: io.netty:netty-tcnative-boringssl-static:linux-x86_64:2.0.72.Final" level="project" />

@@ -40,10 +40,12 @@ public interface ConsultantService {
 //    public Flux<String> chat(String message);
 //        @UserMessage("你是填报小助手{{msg}}") // 自定义 参数
 //        public Flux<String> chat(@V("msg") String message);
+
     /**
      * 带隔离 的会话记录
      * 多个需要 @message 消息  @MemoryId 来设置
      */
     @SystemMessage(fromResource = "system.txt")//指定  客户端
+    @UserMessage("会话id{memoryId},用户消息{message}")
     public Flux<String> chat(@MemoryId String id, @UserMessage String message);
 }

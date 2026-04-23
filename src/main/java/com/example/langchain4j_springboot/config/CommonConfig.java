@@ -1,5 +1,6 @@
 package com.example.langchain4j_springboot.config;
 
+import com.drew.tools.FileUtil;
 import com.example.langchain4j_springboot.aiservice.ConsultantService;
 import com.example.langchain4j_springboot.repository.RedisChatMemoryStore;
 import dev.langchain4j.data.document.Document;
@@ -9,15 +10,19 @@ import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
 import dev.langchain4j.data.document.parser.TextDocumentParser;
 import dev.langchain4j.data.document.parser.apache.pdfbox.ApachePdfBoxDocumentParser;
 import dev.langchain4j.data.document.splitter.*;
+import dev.langchain4j.data.embedding.Embedding;
 import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.model.output.Response;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.service.AiServices;
+import dev.langchain4j.store.embedding.EmbeddingSearchRequest;
+import dev.langchain4j.store.embedding.EmbeddingSearchResult;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
 import dev.langchain4j.store.embedding.inmemory.InMemoryEmbeddingStore;
@@ -30,8 +35,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import javax.xml.crypto.Data;
+import java.io.*;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * commonconfig 类的描述信息
@@ -102,6 +109,7 @@ public class CommonConfig {
 //        FileSystemDocumentLoader.loadDocument(,) 加载文档 并且使用 apachebox 文档解析器
         List<Document> documents = ClassPathDocumentLoader.loadDocuments("content",
                 new ApachePdfBoxDocumentParser());
+
 //      通过绝对路经
 //      List<Document> content = FileSystemDocumentLoader.loadDocuments("E:\\kuanjia\\langchain4j_springboot\\src\\main\\resources\\content\\西北大学.md");
 //        2.构建 向量 数据库操作对象 这只是内存的
@@ -123,6 +131,7 @@ public class CommonConfig {
 //        DocumentByWordSplitter   按单词分割
 //        DocumentSplitters.recursive()  递归分割
         DocumentSplitter recursive = DocumentSplitters.recursive(300, 100);
+
 //        3.构建一个 EmbaddingStoreIngestor对象，完成文本数据  切割，向量化 ，存储
         EmbeddingStoreIngestor ingestor = EmbeddingStoreIngestor.builder()
                 .embeddingStore(store) // 存储对象  向量 //  或者使用 RedisEmbeddingStore
@@ -132,6 +141,38 @@ public class CommonConfig {
         ingestor.ingest(documents); // 数据加载到数据库中 存储数据  会分割
         return store;
     }
+
+    /**
+     * 通过 查询数据库 将内容写入 文件 在加载文件 在分割 在使用向量模型向量化 最后存储到对应的 向量数据库
+     * FileSystemDocumentLoader
+     * DocumentSplitters
+     * EmbeddingStoreIngestor
+     */
+    public String embeddingIndex() {
+        List<Document> documents = FileSystemDocumentLoader.loadDocuments("a.txt");
+        DocumentSplitter recursive = DocumentSplitters.recursive(300, 100);//分割
+        EmbeddingStoreIngestor.builder()
+                .embeddingModel(embeddingModel)
+                .embeddingStore(new InMemoryEmbeddingStore<>())
+                .documentSplitter(recursive)
+                .build().ingest(documents);// 加载文档
+        return "success";
+    }
+
+    /**
+     * 查询  EmbeddingSearchResult
+     */
+    public  List<String> GetEmbeddingSearch(String message) {
+//        1. 将用户消息向量化
+        EmbeddingSearchRequest.EmbeddingSearchRequestBuilder requestBuilder = EmbeddingSearchRequest.builder()
+                .maxResults(2)
+                .minScore(0.7)
+                .queryEmbedding(embeddingModel.embed(message).content());
+        InMemoryEmbeddingStore<String> inMemoryEmbeddingStore = new InMemoryEmbeddingStore<>();
+        EmbeddingSearchResult<String> search = inMemoryEmbeddingStore.search(requestBuilder.build());
+        return search.matches().stream().map(x->x.embedding().toString()).collect(Collectors.toList());
+    }
+
     /**  MCP 协议 本地通过stdio 的pinon线程之间的通信   和streamable HTTP 传输
      *   JSON 格式的数据
      *
