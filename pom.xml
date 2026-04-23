@@ -82,11 +82,11 @@
             <artifactId>langchain4j-mcp</artifactId>
             <version>1.0.0-beta3</version>
         </dependency>
-        <dependency>
-            <groupId>dev.langchain4j</groupId>
-            <artifactId>langchain4j-pinecone</artifactId>
-            <version>0.28.0</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>dev.langchain4j</groupId>-->
+<!--            <artifactId>langchain4j-pinecone</artifactId>-->
+<!--            <version>0.28.0</version>-->
+<!--        </dependency>-->
         <!--lombok-->
         <dependency>
             <groupId>org.projectlombok</groupId>

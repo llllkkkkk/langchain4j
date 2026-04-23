@@ -40,10 +40,12 @@ public class EmbeddingStoreText {
         }
 //        1. 将用户消息向量化
         String message = " 撒撒啊谢谢";
+//        2.// 构建检索条件（企业常用：相似度阈值0.6，最多返回3条）
         EmbeddingSearchRequest.EmbeddingSearchRequestBuilder requestBuilder = EmbeddingSearchRequest.builder()
                 .maxResults(2)
                 .minScore(0.7)
                 .queryEmbedding(embeddingModel.embed(message).content());
+//        在向量数据库中寻找
         EmbeddingSearchResult<Object> search = store.search(requestBuilder.build());
         return search.matches().stream().map(x -> x.embedding().toString()).collect(Collectors.toList());
     }
