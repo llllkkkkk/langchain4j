@@ -30,10 +30,10 @@ spring:
       database: 1
       #数据库连接
   datasource:
-    password: LK2001WW
+    password: ${MYSQL_PWD:your_password}
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/volunteer?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowPublicKeyRetrieval=true&useSSL=false
-    username: root
+    username: ${MYSQL_USER:root}
 mybatis:
   configuration:
     map-underscore-to-camel-case: true  #驼峰命名
